@@ -62,4 +62,4 @@ mvn clean test -Psmoke -Dbrowser=chrome -Dheadless=true
 
 ## 📚 Training & Practice Repository
 
-Core Java, OOP, Selenium WebDriver, TestNG, and REST Assured practice exercises developed prior to and alongside this framework are maintained in **[Veeva_System_Training](https://github.com)**.
+Core Java, OOP, Selenium WebDriver, TestNG, and REST Assured practice exercises developed prior to and alongside this framework are maintained in **[Veeva_System_Training](https://github.com/ChandanLabs/Veeva_System_Training)**.
