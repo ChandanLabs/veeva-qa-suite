@@ -1,0 +1,149 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.example</groupId>
+  <artifactId>veeva-qa-suite</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>veeva-qa-suite</name>
+  <url>http://maven.apache.org</url>
+
+  <modules>
+    <module>framework-core</module>
+    <module>web-tests</module>
+    <module>api-tests</module>
+  </modules>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>21</maven.compiler.source>
+    <maven.compiler.target>21</maven.compiler.target>
+
+    <!-- Library Versions (Single Source of Truth) -->
+    <selenium.version>4.27.0</selenium.version>
+    <testng.version>7.10.2</testng.version>
+    <jackson.version>2.18.2</jackson.version>
+    <log4j.version>2.24.3</log4j.version>
+
+    <!-- Default Execution Properties -->
+    <suiteXmlFile>testng.xml</suiteXmlFile>
+    <browser>chrome</browser>
+    <headless>false</headless>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>3.8.1</version>
+      <scope>test</scope>
+    </dependency>
+
+  </dependencies>
+  <dependencyManagement>
+    <dependencies>
+
+      <dependency>
+        <groupId>org.example</groupId>
+        <artifactId>framework-core</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>selenium-java</artifactId>
+        <version>${selenium.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>org.testng</groupId>
+        <artifactId>testng</artifactId>
+        <version>${testng.version}</version>
+        <scope>test</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-databind</artifactId>
+        <version>${jackson.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>org.apache.logging.log4j</groupId>
+        <artifactId>log4j-core</artifactId>
+        <version>${log4j.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>org.apache.logging.log4j</groupId>
+        <artifactId>log4j-api</artifactId>
+        <version>${log4j.version}</version>
+      </dependency>
+
+    </dependencies>
+  </dependencyManagement>
+
+  <!-- A1(c): Compiler Plugin (Java 21) -->
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.13.0</version>
+          <configuration>
+            <source>${maven.compiler.source}</source>
+            <target>${maven.compiler.target}</target>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+
+  <!-- A1(d): Profiles (smoke, regression, api) -->
+  <profiles>
+    <profile>
+      <id>smoke</id>
+      <properties>
+        <suiteXmlFile>src/test/resources/suites/smoke.xml</suiteXmlFile>
+        <browser>chrome</browser>
+        <headless>false</headless>
+      </properties>
+    </profile>
+
+    <profile>
+      <id>regression</id>
+      <properties>
+        <suiteXmlFile>src/test/resources/suites/regression.xml</suiteXmlFile>
+        <browser>firefox</browser>
+        <headless>true</headless>
+      </properties>
+    </profile>
+
+    <profile>
+      <id>api</id>
+      <properties>
+        <suiteXmlFile>src/test/resources/suites/api.xml</suiteXmlFile>
+        <browser>chrome</browser>
+        <headless>true</headless>
+      </properties>
+    </profile>
+  </profiles>
+
+  <!-- A1(e): Nexus Distribution Management -->
+  <distributionManagement>
+    <repository>
+      <id>nexus-releases</id>
+      <name>Local Nexus Releases</name>
+      <url>http://localhost:8081/repository/maven-public/</url>
+    </repository>
+    <snapshotRepository>
+      <id>nexus-snapshots</id>
+      <name>Local Nexus Snapshots</name>
+      <url>http://localhost:8081/repository/maven-public/</url>
+    </snapshotRepository>
+  </distributionManagement>
+
+</project>
