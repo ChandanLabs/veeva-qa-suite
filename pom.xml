@@ -61,7 +61,6 @@
         <groupId>org.testng</groupId>
         <artifactId>testng</artifactId>
         <version>${testng.version}</version>
-        <scope>test</scope>
       </dependency>
 
       <dependency>
@@ -85,7 +84,7 @@
     </dependencies>
   </dependencyManagement>
 
-  <!-- A1(c): Compiler Plugin (Java 21) -->
+  <!-- A1(c): Compiler, Surefire & Failsafe Plugins -->
   <build>
     <pluginManagement>
       <plugins>
@@ -98,9 +97,42 @@
             <target>${maven.compiler.target}</target>
           </configuration>
         </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.5.2</version>
+          <configuration>
+            <suiteXmlFiles>
+              <suiteXmlFile>${suiteXmlFile}</suiteXmlFile>
+            </suiteXmlFiles>
+            <systemPropertyVariables>
+              <browser>${browser}</browser>
+              <headless>${headless}</headless>
+            </systemPropertyVariables>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-failsafe-plugin</artifactId>
+          <version>3.5.2</version>
+          <configuration>
+            <includes>
+              <include>**/*IT.java</include>
+            </includes>
+          </configuration>
+          <executions>
+            <execution>
+              <goals>
+                <goal>integration-test</goal>
+                <goal>verify</goal>
+              </goals>
+            </execution>
+          </executions>
+        </plugin>
       </plugins>
     </pluginManagement>
   </build>
+
 
   <!-- A1(d): Profiles (smoke, regression, api) -->
   <profiles>
